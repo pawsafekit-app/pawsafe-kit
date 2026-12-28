@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="es-EC">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>PawSafe Studio</title>
+<style id="page-style">@page { size: A4; margin: 0; }</style>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../extras.css">
+</head>
+<body class="x" data-tab="id">
+
+<header class="top">
+  <div class="brand">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="6" cy="10" rx="2.2" ry="3"/><ellipse cx="10.5" cy="6" rx="2.2" ry="3"/><ellipse cx="16" cy="6" rx="2.2" ry="3"/><ellipse cx="19.5" cy="10.5" rx="2.2" ry="3"/><path d="M12 12c-3 0-6 3.5-6 6 0 2 2 3 4 2.5 1.2-.3 2.8-.3 4 0 2 .5 4-.5 4-2.5 0-2.5-3-6-6-6z"/></svg>
+    PawSafe Studio
+  </div>
+  <span id="saved" class="saved" role="status"></span>
+  <a class="back" href="../index.html">← Mi kit</a>
+</header>
+
+<main class="xmain">
+  <div class="xintro">
+    <h1>PawSafe Studio</h1>
+    <p>Diseña tus documentos: elige una plantilla, cambia colores, fondo y letra, y arrastra la foto y el nombre a donde quieras. Los datos vienen de tu kit.</p>
+  </div>
+
+  <div class="stu">
+    <div class="ctl-col">
+      <div class="block" id="pickblock" hidden>
+        <h2>¿Qué mascota?</h2>
+        <select id="pet-pick"></select>
+      </div>
+
+      <div class="block">
+        <h2><span class="n">1</span> Plantilla</h2>
+        <div class="tplgrid" id="tpl-grid"></div>
+      </div>
+
+      <div class="block">
+        <h2><span class="n">2</span> Colores</h2>
+        <div class="colors">
+          <label>Principal <input type="color" id="c-main"></label>
+          <label>Tono oscuro <input type="color" id="c-accent"></label>
+          <label>Tono claro <input type="color" id="c-light"></label>
+        </div>
+        <p class="hint">Elige cualquier color. Los tonos oscuro y claro siguen al principal hasta que los cambies.</p>
+        <button type="button" id="c-reset" class="btn ghost small">Volver a los colores del kit</button>
+      </div>
+
+      <div class="block">
+        <h2><span class="n">3</span> Fondo</h2>
+        <div class="row2">
+          <div class="field"><label class="lbl" for="bg-type">Estilo</label><select id="bg-type"></select></div>
+          <div class="field"><label class="lbl" for="bg-color">Color</label><input type="color" id="bg-color" style="width:100%;height:44px;padding:2px;border:1.5px solid #cfd4e0;border-radius:10px;background:#fff"></div>
+        </div>
+        <p class="hint" id="bg-msg">Los fondos claros se imprimen mejor y gastan menos tinta.</p>
+      </div>
+
+      <div class="block">
+        <h2><span class="n">4</span> Letra</h2>
+        <select id="font-pick"></select>
+        <p class="hint fontprev" id="font-prev">Luna · Nació en Quito</p>
+        <p class="hint">Las letras dependen de tu dispositivo, así que el resultado puede variar un poco entre computadora y celular.</p>
+      </div>
+
+      <div class="block">
+        <h2><span class="n">5</span> Mover</h2>
+        <p class="hint">Arrastra la <b>foto</b> o el <b>nombre</b> en la vista previa. Toca uno para cambiar su tamaño.</p>
+        <div class="selbox" id="selbox" hidden>
+          <div><b id="sel-name"></b></div>
+          <label>Tamaño <input type="range" id="sel-size" min="0.6" max="1.6" step="0.02"></label>
+          <button type="button" id="sel-reset" class="btn ghost small">Restablecer este</button>
+        </div>
+        <p class="hint" id="sel-none">Nada seleccionado.</p>
+        <button type="button" id="mv-reset" class="btn ghost small">Restablecer posiciones</button>
+      </div>
+
+      <div class="block">
+        <h2><span class="n">6</span> Guardar</h2>
+        <p class="hint">Se guarda solo en este dispositivo, junto con tu kit. Usa una copia para pasarlo a otro.</p>
+        <div class="photo-actions">
+          <button type="button" id="bk-download" class="btn ghost small">Descargar mi copia</button>
+          <button type="button" id="bk-import" class="btn ghost small">Importar copia</button>
+        </div>
+        <input id="bk-file" type="file" accept="application/json,.json" hidden>
+        <p class="hint" id="bk-msg" role="status"></p>
+      </div>
+    </div>
+
+    <section class="xdocs pane">
+      <div class="tabs xtabs" role="tablist">
+        <button type="button" class="tab" data-tab-btn="id">Cédula</button>
+        <button type="button" class="tab" data-tab-btn="lic">Licencia</button>
+        <button type="button" class="tab" data-tab-btn="birth">Certificado</button>
+        <button type="button" class="tab" data-tab-btn="vacc">Carnet</button>
+        <button type="button" class="tab" data-tab-btn="tag">Placa QR</button>
+      </div>
+      <div class="xctl">
+        <label>Papel <select id="o-paper"><option value="a4">A4</option><option value="letter">Carta</option></select></label>
+        <label id="o-tag-wrap">Placa <select id="o-tag"><option value="r25">Redonda 25 mm</option><option value="r30">Redonda 30 mm</option><option value="r35">Redonda 35 mm</option><option value="rect">Rectangular 45 × 28 mm</option></select></label>
+        <button type="button" id="btn-print" class="btn primary small">Imprimir esta</button>
+        <button type="button" id="btn-print-all" class="btn ghost small">Imprimir todo</button>
+      </div>
+      <div id="warn"></div>
+      <div id="docs" class="studio"></div>
+    </section>
+  </div>
+</main>
+
+<script src="../config.js"></script>
+<script src="../vendor/qrcode.js"></script>
+<script src="../common.js"></script>
+<script src="../kit.js"></script>
+<script src="studio.js"></script>
+</body>
+</html>

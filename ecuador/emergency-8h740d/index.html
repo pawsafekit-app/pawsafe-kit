@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es-EC">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Pack de Emergencia: mascota perdida · PawSafe</title>
+<style id="page-style">@page { size: A4; margin: 0; }</style>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../extras.css">
+</head>
+<body class="x" data-tab="poster">
+
+<header class="top">
+  <div class="brand">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="6" cy="10" rx="2.2" ry="3"/><ellipse cx="10.5" cy="6" rx="2.2" ry="3"/><ellipse cx="16" cy="6" rx="2.2" ry="3"/><ellipse cx="19.5" cy="10.5" rx="2.2" ry="3"/><path d="M12 12c-3 0-6 3.5-6 6 0 2 2 3 4 2.5 1.2-.3 2.8-.3 4 0 2 .5 4-.5 4-2.5 0-2.5-3-6-6-6z"/></svg>
+    Pack de Emergencia
+  </div>
+  <a class="back" href="../index.html">← Mi kit</a>
+</header>
+
+<main class="xmain">
+  <div class="xintro">
+    <h1>Pack de Emergencia: mascota perdida</h1>
+    <p>Un cartel, imágenes para redes y una lista para las primeras 24 horas, armados con la mascota guardada en tu kit.</p>
+  </div>
+
+  <div class="xcols two">
+    <section class="block" id="data">
+      <h2>Tu mascota</h2>
+      <div class="field" id="pick-wrap" hidden><label class="lbl" for="pet-pick">¿Qué mascota?</label><select id="pet-pick"></select></div>
+      <div class="petline" id="pet-card"></div>
+      <p class="hint" id="kit-warn"></p>
+
+      <h2 style="margin-top:16px">Sobre esta emergencia</h2>
+      <div class="field"><label class="lbl" for="e-place">Dónde se la vio por última vez</label>
+        <input id="e-place" type="text" data-e="place" maxlength="80" placeholder="Ej.: Parque La Carolina, cerca de la pileta"></div>
+      <div class="field"><label class="lbl" for="e-when">Fecha y hora</label>
+        <input id="e-when" type="text" data-e="when" maxlength="40" placeholder="Ej.: 28 de octubre, a eso de las 18:00"></div>
+      <div class="field"><label class="lbl" for="e-extra">Algo que ayude <em>(opcional)</em></label>
+        <input id="e-extra" type="text" data-e="extra" maxlength="90" placeholder="Ej.: Collar azul, tímida con extraños"></div>
+      <div class="field"><label class="lbl" for="e-reward">Recompensa <em>(opcional)</em></label>
+        <input id="e-reward" type="text" data-e="reward" maxlength="40" placeholder="Solo si quieres ofrecer una"></div>
+      <label class="check"><input type="checkbox" data-e="phoneOnPosts"> Mostrar mi celular en las imágenes para redes</label>
+      <label class="check"><input type="checkbox" data-e="qrOnPosts"> Mostrar el QR en las imágenes para redes</label>
+      <p class="hint">El QR abre una página desde donde pueden llamarte o enviarte su ubicación por WhatsApp. Esa página incluye tu celular, así que lo ve cualquiera que escanee el QR. No es un GPS: solo te enteras si la persona decide escribirte.</p>
+    </section>
+
+    <section class="xdocs pane">
+      <div class="tabs xtabs" role="tablist">
+        <button type="button" class="tab" data-tab-btn="poster">Cartel</button>
+        <button type="button" class="tab" data-tab-btn="social">Redes</button>
+        <button type="button" class="tab" data-tab-btn="check">Primeras 24 horas</button>
+      </div>
+
+      <div class="xctl" id="print-ctl">
+        <label>Papel <select id="o-paper"><option value="a4">A4</option><option value="letter">Carta</option></select></label>
+        <button type="button" id="btn-print" class="btn primary small">Imprimir esta</button>
+      </div>
+      <div id="warn"></div>
+      <div id="docs"></div>
+
+      <div id="social" class="social" hidden>
+        <p class="xnote">Las publicaciones son públicas: comparte solo lo que quieras hacer público. Imágenes de 1080 px de ancho: post 1:1 (Instagram, Facebook) e historia 9:16.</p>
+        <div id="social-list"></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script src="../config.js"></script>
+<script src="../vendor/qrcode.js"></script>
+<script src="../common.js"></script>
+<script src="../kit.js"></script>
+<script src="emergency.js"></script>
+</body>
+</html>

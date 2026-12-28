@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="es-EC">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PawSafe Kit</title>
+<style id="page-style">@page { size: A4; margin: 0; }</style>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-view="edit" data-tab="id">
+
+<header class="top">
+  <div class="brand">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="6" cy="10" rx="2.2" ry="3"/><ellipse cx="10.5" cy="6" rx="2.2" ry="3"/><ellipse cx="16" cy="6" rx="2.2" ry="3"/><ellipse cx="19.5" cy="10.5" rx="2.2" ry="3"/><path d="M12 12c-3 0-6 3.5-6 6 0 2 2 3 4 2.5 1.2-.3 2.8-.3 4 0 2 .5 4-.5 4-2.5 0-2.5-3-6-6-6z"/></svg>
+    PawSafe Kit
+  </div>
+  <span id="saved" class="saved" role="status"></span>
+  <button type="button" id="btn-edit" class="btn primary small">Editar y reimprimir</button>
+</header>
+
+<main class="layout">
+
+<!-- ============ EDIT ============ -->
+<section id="pane-edit" class="pane">
+<form id="form" autocomplete="off" onsubmit="return false">
+
+  <div class="block" id="petbar" hidden>
+    <h2>Tus mascotas</h2>
+    <div class="tabs" id="pet-tabs"></div>
+    <p class="hint" id="pet-match" hidden>El diseño a juego está activado: el color y el estilo vienen de la mascota 1.</p>
+    <button type="button" id="pet-del" class="btn danger small" hidden>Quitar esta mascota</button>
+  </div>
+  <div class="block extras-links" data-feature="studio" hidden>
+    <a class="btn ghost small" href="studio-xh4dye/">🎨 Abrir PawSafe Studio</a>
+  </div>
+  <div class="block extras-links" data-feature="emergency" hidden>
+    <a class="btn ghost small" href="emergency-8h740d/">🚨 Abrir Pack de Emergencia</a>
+  </div>
+  <div class="block extras-links" data-feature="familyPack" hidden>
+    <a class="btn ghost small" href="family-ehzh85/">👨‍👩‍👧 Abrir Pack Familia</a>
+  </div>
+
+  <div class="block">
+    <h2><span class="n">1</span> Sobre tu mascota</h2>
+
+    <div class="field">
+      <span class="lbl">Especie</span>
+      <div class="chips">
+        <label class="chip"><input type="radio" name="species" value="dog" data-bind="pet.species"><span>🐶 Perro</span></label>
+        <label class="chip"><input type="radio" name="species" value="cat" data-bind="pet.species"><span>🐱 Gato</span></label>
+        <label class="chip"><input type="radio" name="species" value="other" data-bind="pet.species"><span>🐾 Otra</span></label>
+      </div>
+    </div>
+
+    <div class="field"><label class="lbl" for="f-name">Nombre</label>
+      <input id="f-name" type="text" data-bind="pet.name" maxlength="40" placeholder="Ej.: Luna"></div>
+
+    <div class="row2">
+      <div class="field"><label class="lbl" for="f-sex">Sexo</label>
+        <select id="f-sex" data-bind="pet.sex"><option value="">—</option><option>Macho</option><option>Hembra</option><option>No sé</option></select></div>
+      <div class="field"><label class="lbl" for="f-breed">Raza</label>
+        <input id="f-breed" type="text" data-bind="pet.breed" maxlength="40" placeholder="Ej.: Mestizo de labrador"></div>
+    </div>
+
+    <div class="field"><label class="lbl" for="f-coat">Color del pelaje</label>
+      <input id="f-coat" type="text" data-bind="pet.coat" maxlength="40" placeholder="Ej.: Dorado con el pecho blanco"></div>
+
+    <div class="field">
+      <span class="lbl">Fecha de nacimiento</span>
+      <div class="chips small">
+        <label class="chip"><input type="radio" name="bm" value="date" data-bind="pet.birthMode"><span>Sé la fecha</span></label>
+        <label class="chip"><input type="radio" name="bm" value="age" data-bind="pet.birthMode"><span>Edad aproximada</span></label>
+      </div>
+      <input id="f-bdate" type="date" data-bind="pet.birthDate" aria-label="Fecha de nacimiento">
+      <input id="f-age" type="text" data-bind="pet.age" maxlength="30" placeholder="Ej.: 3 años" aria-label="Edad aproximada" hidden>
+    </div>
+
+    <div class="row2">
+      <div class="field"><label class="lbl" for="f-city">Ciudad donde nació</label>
+        <input id="f-city" type="text" data-bind="pet.city" maxlength="40" placeholder="Ej.: Quito"></div>
+      <div class="field"><label class="lbl" for="f-country">País</label>
+        <input id="f-country" type="text" data-bind="pet.country" maxlength="40" placeholder="Ej.: Ecuador"></div>
+    </div>
+
+    <div class="field"><label class="lbl" for="f-marks">Señas particulares</label>
+      <textarea id="f-marks" rows="2" data-bind="pet.marks" maxlength="140" placeholder="Ej.: Patita blanca, cicatriz en la oreja izquierda"></textarea></div>
+
+    <div class="field"><label class="lbl" for="f-chip">Microchip <em>(opcional)</em></label>
+      <input id="f-chip" type="text" data-bind="pet.microchip" maxlength="30" inputmode="numeric" placeholder="Número de 15 dígitos"></div>
+  </div>
+
+  <div class="block">
+    <h2><span class="n">2</span> Familia humana</h2>
+    <p class="hint">Escribe cada persona y qué es de tu mascota, como tú quieras.</p>
+    <div id="family-list"></div>
+    <button type="button" id="fam-add" class="btn ghost small">+ Agregar persona</button>
+  </div>
+
+  <div class="block">
+    <h2><span class="n">3</span> Foto</h2>
+    <p class="hint">Elige una foto clara. Luego arrástrala y acércala para encuadrar la carita. Tamaño impreso: <b>3 × 4 cm</b> para la cédula, la licencia y el carnet, <b>4 × 5 cm</b> para el certificado.</p>
+    <input id="photo-file" type="file" accept="image/*" hidden>
+    <div class="photo-actions">
+      <button type="button" id="photo-pick" class="btn ghost small">Elegir foto</button>
+      <button type="button" id="photo-clear" class="btn ghost small" hidden>Quitar foto</button>
+    </div>
+    <div id="cropper" hidden>
+      <div class="chips small" id="crop-tabs">
+        <label class="chip"><input type="radio" name="ck" value="id" checked><span>3 × 4 cm · Cédula y carnet</span></label>
+        <label class="chip"><input type="radio" name="ck" value="cert"><span>4 × 5 cm · Certificado</span></label>
+      </div>
+      <div id="crop-frame" aria-label="Área de recorte. Arrastra para mover."><img id="crop-img" alt="" draggable="false"><div class="guide"></div></div>
+      <label class="zoom">Acercar <input id="crop-zoom" type="range" min="1" max="4" step="0.01" value="1"></label>
+      <p class="hint" id="crop-size"></p>
+    </div>
+  </div>
+
+  <div class="block">
+    <h2><span class="n">4</span> Color del kit</h2>
+    <div class="chips">
+      <label class="chip sw pink"><input type="radio" name="color" value="pink" data-bind="color"><span>Rosa</span></label>
+      <label class="chip sw blue"><input type="radio" name="color" value="blue" data-bind="color"><span>Azul</span></label>
+      <label class="chip sw green"><input type="radio" name="color" value="green" data-bind="color"><span>Verde</span></label>
+      <label class="chip sw purple"><input type="radio" name="color" value="purple" data-bind="color"><span>Morado</span></label>
+      <label class="chip"><input type="radio" name="color" value="custom" id="c-custom"><span>🎨 A mi gusto</span></label>
+    </div>
+    <div class="mycolor" id="mycolor" hidden>
+      <label>Color <input type="range" id="c-hue" class="hue" min="0" max="360" value="280"></label>
+      <label>Tono <input type="range" id="c-tone" class="tone" min="25" max="60" value="50"></label>
+    </div>
+  </div>
+
+  <div class="block">
+    <h2><span class="n">5</span> Placa con QR</h2>
+    <p class="hint">Quien escanee el QR verá lo que escribas aquí. Usa el interruptor de cada dato para ocultarlo. Nada se guarda en un servidor: los datos viajan dentro del enlace del QR.</p>
+
+    <div class="field sw-field"><label class="lbl" for="t-owner">Nombre del dueño o dueña</label>
+      <input id="t-owner" type="text" data-bind="tag.owner" maxlength="40" placeholder="Ej.: Laura Andrade">
+      <label class="switch"><input type="checkbox" data-bind="tag.show.owner"><span>Mostrar</span></label></div>
+
+    <div class="field sw-field"><label class="lbl" for="t-phone">Celular con WhatsApp <em>(opcional)</em></label>
+      <input id="t-phone" type="tel" inputmode="tel" data-bind="tag.phone" maxlength="24" placeholder="+593 99 123 4567">
+      <label class="switch"><input type="checkbox" data-bind="tag.show.phone"><span>Mostrar</span></label>
+      <p class="hint" id="phone-msg">Con código de país (+593 y sin el 0 inicial). Puede ser tu número u otro de emergencia. Sin celular, la página muestra solo el nombre y la nota, sin botón de WhatsApp.</p></div>
+
+    <div class="field sw-field"><label class="lbl" for="t-addr">Dirección <em>(opcional)</em></label>
+      <input id="t-addr" type="text" data-bind="tag.address" maxlength="80" placeholder="Calle, ciudad">
+      <label class="switch"><input type="checkbox" data-bind="tag.show.address"><span>Mostrar</span></label></div>
+
+    <div class="field sw-field"><label class="lbl" for="t-note">Nota <em>(opcional)</em></label>
+      <input id="t-note" type="text" data-bind="tag.note" maxlength="80" placeholder="Ej.: Es alérgica al pollo">
+      <label class="switch"><input type="checkbox" data-bind="tag.show.note"><span>Mostrar</span></label></div>
+
+    <label class="check"><input type="checkbox" data-bind="tag.nameOnFront"> Imprimir el nombre en el frente de la placa</label>
+    <label class="check"><input type="checkbox" data-bind="tag.photoInQr"> Incluir una foto pequeña en el QR <em>(lo hace más denso; se quita si no entra)</em></label>
+  </div>
+
+  <div class="block">
+    <h2><span class="n">6</span> Guardar</h2>
+    <p class="hint">Tu kit se guarda solo en este dispositivo. Para usarlo en otro, descarga una copia e impórtala allí.</p>
+    <div class="photo-actions">
+      <button type="button" id="bk-download" class="btn ghost small">Descargar mi copia</button>
+      <button type="button" id="bk-import" class="btn ghost small">Importar copia</button>
+      <button type="button" id="bk-reset" class="btn danger small">Empezar de nuevo</button>
+    </div>
+    <input id="bk-file" type="file" accept="application/json,.json" hidden>
+    <p class="hint" id="bk-msg" role="status"></p>
+  </div>
+
+  <div class="block cta-block">
+    <button type="button" id="btn-to-docs" class="btn primary">Ver e imprimir →</button>
+  </div>
+
+</form>
+</section>
+
+<!-- ============ DOCUMENTS ============ -->
+<section id="pane-docs" class="pane">
+  <div class="docs-bar">
+    <div class="tabs" role="tablist">
+      <button type="button" class="tab" data-tab-btn="id">Cédula</button>
+      <button type="button" class="tab" data-tab-btn="lic">Licencia</button>
+      <button type="button" class="tab" data-tab-btn="birth">Certificado</button>
+      <button type="button" class="tab" data-tab-btn="vacc">Carnet</button>
+      <button type="button" class="tab" data-tab-btn="tag">Placa QR</button>
+    </div>
+    <div class="opts">
+      <label>Papel
+        <select id="o-paper" data-bind="print.paper"><option value="a4">A4</option><option value="letter">Carta</option></select></label>
+      <label id="o-tag-wrap">Placa
+        <select id="o-tag" data-bind="print.tagSize">
+          <option value="r25">Redonda 25 mm</option><option value="r30">Redonda 30 mm</option><option value="r35">Redonda 35 mm</option><option value="rect">Rectangular de 45 × 28 mm</option></select></label>
+    </div>
+    <div class="printbtns">
+      <button type="button" id="btn-print" class="btn primary small">Imprimir esta</button>
+      <button type="button" id="btn-print-all" class="btn ghost small">Imprimir todo</button>
+    </div>
+  </div>
+  <p class="caption" id="caption"></p>
+  <div id="warn"></div>
+  <div id="docs"></div>
+</section>
+
+</main>
+
+<nav class="bottom" aria-label="Vistas">
+  <button type="button" data-view-btn="edit">✏️ Editar</button>
+  <button type="button" data-view-btn="docs">🖨 Ver e imprimir</button>
+</nav>
+
+<script src="config.js"></script>
+<script src="vendor/qrcode.js"></script>
+<script src="common.js"></script>
+<script src="kit.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
