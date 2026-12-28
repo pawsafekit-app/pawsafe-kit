@@ -22,6 +22,7 @@
     if (!raw) return null;
     var s = String(raw).trim().replace(/[\s().\-]/g, '');
     if (s.indexOf('00') === 0) s = '+' + s.slice(2);
+    s = s.replace(/^\+5930/, '+593');
     return /^\+[1-9]\d{7,14}$/.test(s) ? s : null;
   }
 

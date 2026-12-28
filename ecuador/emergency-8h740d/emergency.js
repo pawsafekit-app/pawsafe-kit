@@ -50,13 +50,14 @@
   $('#o-paper').addEventListener('change', function (e) { S().print.paper = e.target.value; K.save(); renderAll(); });
 
   // ---------- hojas imprimibles ----------
-  function phoneText(s) { return s.tag.phone.trim() || ''; }
+  function phoneText(s) { return sinCero(s.tag.phone.trim()); }
+  function sinCero(t) { return t.replace(/^(\+|00)593[\s.()\-]*0/, '+593 '); }
   function poster(s, P) {
     var pw = P.w, ph = P.h, e = s.emergency, p = s.pet, extra = ph - 279.4;
     var kind = p.species === 'dog' ? 'PERRO' : p.species === 'cat' ? 'GATO' : 'MASCOTA', name = p.name.trim();
     var url = PS.foundUrl(PS.foundPayload(p, s.tag, null, s.color, { lost: true })), qr = PS.qrSvg(url);
     var rows = '';
-    [['Raza', p.breed], ['Color', p.coat], ['Sexo', p.sex], ['Señas', p.marks]].forEach(function (r) {
+    [['Raza', p.breed], ['Color', p.coat], ['Sexo', p.sex === 'No sé' ? '' : p.sex], ['Señas', p.marks]].forEach(function (r) {
       if (r[1] && r[1].trim()) rows += '<div class="pr"><b>' + r[0] + '</b><span>' + esc(r[1].trim()) + '</span></div>';
     });
     if (p.microchip.trim()) rows += '<div class="pr"><b>Microchip</b><span>Sí</span></div>';
@@ -219,7 +220,7 @@
       ctx.fillStyle = RED; rr(ctx, pad, pad, 330, 84, 18); ctx.fill();
       ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = '900 52px ' + FF; ctx.fillText('SE BUSCA', pad + 165, pad + 44);
       var lim3 = contact(ctx, W, H, d, story, '#fff', '#ddd');
-      var iy = H * 0.40; info(ctx, d, pad, iy, W - pad * 2, story, '#fff', '#e6e6e6', lim3);
+      var iy = H * (story ? 0.40 : 0.29); info(ctx, d, pad, iy, W - pad * 2, story, '#fff', '#e6e6e6', lim3);
     }
   }
 
@@ -230,7 +231,7 @@
     var det = []; [p.breed, p.coat].forEach(function (x) { if (x && x.trim()) det.push(x.trim()); });
     if (p.sex && p.sex !== 'No sé') det.unshift(p.sex);
     if (p.marks.trim()) det.push(p.marks.trim());
-    var ph = PS.normalizePhone(s.tag.phone) ? s.tag.phone.trim() : '';
+    var ph = PS.normalizePhone(s.tag.phone) ? sinCero(s.tag.phone.trim()) : '';
     return { kind: p.species === 'dog' ? 'PERRO' : p.species === 'cat' ? 'GATO' : 'MASCOTA', name: name || 'Mi mascota', rawName: name,
       details: det, seen: [e.place.trim(), e.when.trim()].filter(Boolean).join(' · '), extra: e.extra.trim(), reward: e.reward.trim(),
       phone: e.phoneOnPosts ? ph : '', url: e.qrOnPosts ? PS.foundUrl(PS.foundPayload(p, s.tag, null, s.color, { lost: true })) : '', color: c, img: photoImg };

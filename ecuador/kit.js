@@ -150,6 +150,7 @@
       (src ? '<img alt="" src="' + src + '">' : '<span>FOTO<br>' + label + '</span>') + '</div>';
   }
   function speciesLabel(sp) { return sp === 'dog' ? 'Perro' : sp === 'cat' ? 'Gato' : 'Mascota'; }
+  function sexText(p) { return p.sex === 'No sé' ? '' : p.sex; }
   function dobText(p) {
     if (p.birthMode === 'age') return p.age ? 'Aprox. ' + p.age : '';
     if (!p.birthDate) return '';
@@ -185,7 +186,7 @@
       abs(3, 11.5, 30, 40, 'c-photo', photoBox(photo, 30, 40, '3 × 4 cm')) +
       abs(36, 11, 47.5, 0, 'c-body',
         '<div class="c-name"><span data-mv="name" class="mvb">' + v(p.name) + '</span></div>' +
-        row('Especie', speciesLabel(p.species) + (p.sex ? ' · ' + p.sex : '')) +
+        row('Especie', speciesLabel(p.species) + (sexText(p) ? ' · ' + sexText(p) : '')) +
         row('Raza', p.breed) + row('Pelaje', p.coat) + row('Nació', dobText(p)) + row('Microchip', p.microchip)) +
       abs(36, 48.2, 47.5, 0, 'c-foot', NOTICE) + '</div>';
     var fam = famList(s), shown = fam.slice(0, 4);
@@ -209,16 +210,17 @@
   // --- Licencia de copiloto (recuerdo divertido) ---
   function docLic(s, P) {
     var p = s.pet, pw = P.w, ph = P.h, x0 = (pw - 85.6) / 2, yF = 30, yB = 112;
-    var gato = p.species === 'cat';
+    var gato = p.species === 'cat', otra = p.species === 'other';
     var front = '<div class="card">' +
       '<div class="c-head">' + PAW(5) + '<span>LICENCIA DE COPILOTO</span><em>PawSafe</em></div>' +
       abs(3, 11.5, 30, 40, 'c-photo', photoBox(s.photo.id, 30, 40, '3 × 4 cm')) +
       abs(36, 11, 47.5, 0, 'c-body',
         '<div class="c-name"><span data-mv="name" class="mvb">' + v(p.name) + '</span></div>' +
-        row('Categoría', gato ? 'G · Dueño del sillón' : 'P · Ventana abierta') + row('Vehículo', gato ? 'Cajas de cartón' : 'Auto, moto y sofá') +
+        row('Categoría', gato ? 'G · Dueño del sillón' : otra ? 'M · Pasajero VIP' : 'P · Ventana abierta') + row('Vehículo', gato ? 'Cajas de cartón' : otra ? 'El que sea' : 'Auto, moto y sofá') +
         row('Nació', dobText(p)) + row('Vence', 'Nunca') + row('Requisito', gato ? 'Siesta previa' : 'Premio en cada parada')) +
       abs(36, 48.2, 47.5, 0, 'c-foot', NOTICE) + '</div>';
     var li = gato ? ['Prohibido despertar al titular.', 'Puede cambiar de ruta sin avisar.', 'Toda caja vacía es suya.']
+           : otra ? ['Viaja a su ritmo y sin apuros.', 'Elige la música del viaje.', 'Acepta sobornos en forma de comida.']
                   : ['Tiene derecho a sacar la nariz, con el auto detenido.', 'Ladra dos veces para pedir parada.', 'Acepta sobornos en forma de galleta.'];
     var back = '<div class="card">' +
       '<div class="c-head">' + PAW(5) + '<span>CONDICIONES</span><em>PawSafe</em></div>' +
@@ -248,7 +250,7 @@
           '<div class="cert-text"><p>Este recuerdo celebra que</p><div class="cert-name"><span data-mv="name" class="mvb">' + v(p.name) + '</span></div>' +
           '<p>' + when + where + '.</p></div>' +
         '</div>' +
-        '<div class="cert-grid">' + row('Especie', speciesLabel(p.species)) + row('Sexo', p.sex) + row('Raza', p.breed) +
+        '<div class="cert-grid">' + row('Especie', speciesLabel(p.species)) + row('Sexo', sexText(p)) + row('Raza', p.breed) +
           row('Pelaje', p.coat) + row('Microchip', p.microchip) + row('Señas particulares', p.marks) + '</div>' +
         '<div class="cert-fam"><b>Familia humana</b>' + (fam.length ? fam.map(function (f) { return '<span>' + famText(f) + '</span>'; }).join('') : '<span>' + BLANK + '</span>') + '</div>' +
         '<div class="cert-obs"><b>Observaciones</b>' + lines + '</div>' +
@@ -272,7 +274,7 @@
     var cover = '<div class="panel">' + head('CARNET DE VACUNAS') +
       abs((PW - 30) / 2, 22, 30, 40, 'c-photo', photoBox(s.photo.id, 30, 40, '3 × 4 cm')) +
       abs(4, 68, PW - 8, 0, 'p-name', '<span data-mv="name" class="mvb">' + v(p.name) + '</span>') +
-      abs(4, 82, PW - 8, 0, 'p-sub', [speciesLabel(p.species), p.sex, p.breed].map(function (x) { return (x || '').trim(); }).filter(Boolean).map(esc).join(' · ') || '&nbsp;') +
+      abs(4, 82, PW - 8, 0, 'p-sub', [speciesLabel(p.species), sexText(p), p.breed].map(function (x) { return (x || '').trim(); }).filter(Boolean).map(esc).join(' · ') || '&nbsp;') +
       abs(4, 92, PW - 8, 0, 'p-sub', dobText(p) ? 'Nació: ' + esc(dobText(p)) : '&nbsp;') +
       foot(false) + '</div>';
     var back = '<div class="panel">' + head('MIS DATOS') +
