@@ -45,10 +45,18 @@
     if (!el) return;
     if (el.type === 'radio' && !el.checked) return;
     setPath(S(), el.dataset.bind, el.type === 'checkbox' ? el.checked : el.value);
+    if (el.type !== 'radio') $$('[data-bind="' + el.dataset.bind + '"]').forEach(function (o) {   // el celular está en dos lugares
+      if (o !== el) { if (o.type === 'checkbox') o.checked = el.checked; else o.value = el.value; }
+    });
     changed();
   }
   document.addEventListener('input', onBind);
   document.addEventListener('change', onBind);
+
+  // Opción 1: número impreso en el frente. Opción 2: solo en el QR.
+  $$('[name="placa-op"]').forEach(function (r) {
+    r.addEventListener('change', function () { S().tag.phoneOnFront = r.value === '1'; changed(); });
+  });
 
   // color a elección: dos barras (matiz y tono)
   function pickColor() {
@@ -256,9 +264,16 @@
     var s = S();
     $('#f-bdate').hidden = s.pet.birthMode !== 'date';
     $('#f-age').hidden = s.pet.birthMode !== 'age';
-    var ph = $('#phone-msg'), raw = s.tag.phone.trim(), ok = PS.normalizePhone(raw);
-    if (raw && !ok) { ph.textContent = 'Escríbelo con código de país y sin el 0 inicial. Ej.: +593 99 123 4567.'; ph.classList.add('bad'); }
-    else { ph.classList.remove('bad'); ph.textContent = ok ? 'Número de WhatsApp: ' + ok : 'Con código de país (+593 y sin el 0 inicial). Puede ser tu número u otro de emergencia. Sin celular, la página muestra solo el nombre y la nota, sin botón de WhatsApp.'; }
+    var raw = s.tag.phone.trim(), ok = PS.normalizePhone(raw);
+    $$('[data-phone-msg]').forEach(function (ph) {
+      ph.classList.toggle('bad', !!raw && !ok);
+      ph.textContent = raw && !ok ? 'Escríbelo con el signo + y el código de tu país, sin el 0 inicial. Ej.: +593 99 123 4567 en Ecuador o +52 55 1234 5678 en México.'
+        : ok && !s.tag.show.phone ? 'Está oculto: no sale en el QR ni en la placa. Para usarlo, activa «Mostrar» junto al celular, en Editar.'
+        : ok ? 'Listo ✓ Número de WhatsApp: ' + ok
+        : 'Con el código de tu país: +593 en Ecuador, +52 en México. Puede ser tu número u otro de emergencia. Sin celular, nadie podrá escribirte desde la placa.';
+    });
+    $$('[name="placa-op"]').forEach(function (r) { r.checked = (r.value === '1') === !!s.tag.phoneOnFront; });
+    $$('[data-bind="tag.phoneOnFront"]').forEach(function (c) { c.checked = !!s.tag.phoneOnFront; });
     $('#o-tag-wrap').hidden = document.body.dataset.tab !== 'tag';
     $$('[data-feature]').forEach(function (el) { el.hidden = !featureOn(el.dataset.feature); });
     renderPetBar(); syncColor();
@@ -282,12 +297,19 @@
   $('#btn-to-docs').addEventListener('click', function () { setView('docs'); });
 
   function printDocs(all) {
+    if ((all || document.body.dataset.tab === 'tag') && !PS.normalizePhone(S().tag.phone)) {
+      if (!window.confirm((S().tag.phone.trim() ? 'El celular de la placa está incompleto o le falta el código de país.' : 'La placa todavía no tiene tu WhatsApp.') +
+        ' Si la imprimes así, nadie podrá escribirte.\n\n¿Quieres imprimir igual?')) {
+        setTab('tag'); $('#t-phone2').focus(); return;
+      }
+    }
     document.body.dataset.print = all ? 'all' : 'tab';
     fit(true);
     setTimeout(function () { window.print(); }, 60);
   }
   window.addEventListener('afterprint', function () { delete document.body.dataset.print; fit(); });
   $('#btn-print').addEventListener('click', function () { printDocs(false); });
+  $('#btn-print-tag').addEventListener('click', function () { printDocs(false); });
   $('#btn-print-all').addEventListener('click', function () { printDocs(true); });
 
   // escala de la vista previa al ancho disponible

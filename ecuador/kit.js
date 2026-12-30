@@ -31,7 +31,7 @@
       family: [{ name: '', role: '' }],
       photo: { src: null, crops: { id: { cx: 0.5, cy: 0.5, z: 1 }, cert: { cx: 0.5, cy: 0.5, z: 1 } }, id: null, cert: null, thumb: null },
       color: 'pink',
-      tag: { owner: '', phone: '', address: '', note: '', show: { owner: true, phone: true, address: true, note: true }, nameOnFront: true, photoInQr: false },
+      tag: { owner: '', phone: '', address: '', note: '', show: { owner: true, phone: true, address: true, note: true }, nameOnFront: true, phoneOnFront: true, photoInQr: false },
       print: { paper: 'a4', tagSize: 'r30' },
       studio: { tpl: 'classic', main: '', accent: '', light: '', font: '', bgType: '', bgColor: '', mv: {} },
       emergency: { place: '', when: '', extra: '', reward: '', phoneOnPosts: true, qrOnPosts: true }
@@ -315,11 +315,31 @@
     if (droppedPhoto) warnings.push('La foto pequeña no entró en el QR sin volverlo difícil de escanear, así que se quitó. La página mostrará el nombre y la especie.');
     return { t: t, qr: qr, qs: qs, url: url };
   }
+  // Número tal como se imprime en el frente ('' = no se imprime). Respeta «Mostrar».
+  function tagPhone(s) {
+    var raw = s.tag.phone.trim().replace(/\s+/g, ' '), ok = PS.normalizePhone(raw);
+    if (!ok || !s.tag.phoneOnFront || !s.tag.show.phone) return '';
+    return raw.charAt(0) === '+' && raw.replace(/\D/g, '') === ok.slice(1) ? raw : ok;
+  }
+  // En las redondas el número va en dos renglones: así la letra sale más grande.
+  function splitPhone(p) {
+    var best = -1, mid = p.length / 2;
+    for (var i = 0; i < p.length; i++) if (p[i] === ' ' && (best < 0 || Math.abs(i - mid) < Math.abs(best - mid))) best = i;
+    return best < 0 ? [p] : [p.slice(0, best), p.slice(best + 1)];
+  }
+  function phoneHtml(lines, maxW, maxFs) {
+    var n = Math.max.apply(null, lines.map(function (l) { return l.length; }));
+    return '<div class="tg-phone" style="font-size:' + Math.min(maxFs, maxW / (n * 0.6)).toFixed(2) + 'mm">' + lines.map(esc).join('<br>') + '</div>';
+  }
   function tagFront(s, t) {
-    var name = s.pet.name.trim(), showName = s.tag.nameOnFront && name, w = t.w, h = t.h, inner;
+    var name = s.pet.name.trim(), showName = s.tag.nameOnFront && name, w = t.w, h = t.h, inner, phone = tagPhone(s);
     if (t.shape === 'rect') {
       var fs = Math.min(h * 0.32, (w - 17) / (Math.max(name.length, 3) * 0.58));
       inner = '<div class="tg-row">' + PAW(h * 0.42) + '<div class="tg-name" data-mv="name" style="font-size:' + fs.toFixed(2) + 'mm">' + (showName ? esc(name) : 'PawSafe') + '</div></div>';
+      if (phone) inner = '<div class="tg-row">' + PAW(h * 0.34) + '<div class="tg-col tg-info"><div class="tg-name" data-mv="name" style="font-size:' + Math.min(h * 0.26, (w - 18) / (Math.max(name.length, 3) * 0.68)).toFixed(2) + 'mm">' + (showName ? esc(name) : 'PawSafe') + '</div>' + phoneHtml([phone], w - 18, h * 0.13) + '</div></div>';
+    } else if (phone) {
+      var f3 = Math.max(2, Math.min(w * 0.16, (w * 0.72) / (Math.max(name.length, 3) * 0.58)));
+      inner = '<div class="tg-col">' + PAW(w * 0.2) + '<div class="tg-name" data-mv="name" style="font-size:' + (showName ? f3 : w * 0.1).toFixed(2) + 'mm">' + (showName ? esc(name) : 'PawSafe') + '</div>' + phoneHtml(splitPhone(phone), w * 0.7, w * 0.105) + '</div>';
     } else {
       var f2 = Math.max(2.2, Math.min(w * 0.2, (w * 0.7) / (Math.max(name.length, 3) * 0.58)));
       inner = '<div class="tg-col">' + PAW(w * (showName ? 0.28 : 0.42)) + '<div class="tg-name" data-mv="name" style="font-size:' + (showName ? f2.toFixed(2) : (w * 0.1).toFixed(2)) + 'mm">' + (showName ? esc(name) : 'PawSafe') + '</div></div>';

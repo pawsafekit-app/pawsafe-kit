@@ -176,6 +176,8 @@ body[data-print="all"] .sheet { display:block; }
 .tg-col { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.6mm; text-align:center; width:100%; }
 .tg-row { display:flex; align-items:center; justify-content:center; gap:2.5mm; padding:0 2mm; width:100%; }
 .tg-name { font-weight:800; line-height:1.05; word-break:break-word; text-align:center; max-width:90%; }
+.tg-phone { font-weight:800; line-height:1.12; text-align:center; white-space:nowrap; color:#1f2430; }
+.tg-info { width:auto; }
 .tg-qr { background:#fff; flex:none; }
 .tg-qr svg { display:block; width:100%; height:100%; }
 .tg-cap { font-weight:700; color:#333; line-height:1.1; text-align:center; }
@@ -212,10 +214,25 @@ body[data-print="all"] .sheet { display:block; }
 #docs.studio [data-mv] { cursor:move; touch-action:none; }
 #docs.studio .mv-sel { outline:.5mm dashed #e75a97; outline-offset:.6mm; }
 
+/* en el celular se ven todas las pestañas, sin deslizar */
+@media (max-width: 979px) { .docs-bar .tabs { flex-wrap:wrap; overflow:visible; } }
+
+/* ---- WhatsApp junto a la hoja de placas ---- */
+.phone-box { background:#fff; border:1.5px solid #e75a97; border-radius:14px; padding:14px; margin:10px 0; max-width:560px; }
+.phone-box .hint { margin:6px 0 12px; }
+.ops { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.op input { position:absolute; opacity:0; pointer-events:none; }
+.op span { display:block; height:100%; padding:12px; border:2px solid #cfd4e0; border-radius:12px; font-size:13px; line-height:1.4; cursor:pointer; }
+.op b { display:block; font-size:12px; color:#a82f66; }
+.op strong { display:block; font-size:15px; line-height:1.25; margin:2px 0 4px; }
+.op input:checked + span { border-color:#e75a97; background:#fde7f1; }
+.op input:checked + span b::after { content:" ✓ ELEGIDA"; }
+.op input:focus-visible + span { outline:3px solid #8ab8ff; outline-offset:1px; }
+
 /* ---- impresión ---- */
 @media print {
   html, body { background:#fff; padding:0; }
-  .top, .bottom, #pane-edit, .docs-bar, .caption, #warn { display:none !important; }
+  .top, .bottom, #pane-edit, .docs-bar, .caption, .phone-box, #warn { display:none !important; }
   .layout, .pane, #pane-docs { display:block !important; position:static; height:auto; overflow:visible; padding:0; margin:0; max-width:none; }
   #docs { display:block; padding:0; zoom:1; }
   .sheet { zoom:1 !important; box-shadow:none; margin:0; width:var(--pw); height:calc(var(--ph) - 0.6mm); break-after:page; page-break-after:always; break-inside:avoid; -webkit-print-color-adjust:exact; print-color-adjust:exact; }

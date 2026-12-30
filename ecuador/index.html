@@ -133,7 +133,7 @@
 
   <div class="block">
     <h2><span class="n">5</span> Placa con QR</h2>
-    <p><a class="btn ghost small" style="display:inline-block" href="placa-qr.html">📌 Cómo armar la placa, paso a paso</a></p>
+    <p><a class="btn ghost small" style="display:inline-block" href="placa-qr.html">📌 Cómo hacer la placa, paso a paso</a></p>
     <p class="hint">Quien escanee el QR verá lo que escribas aquí. Usa el interruptor de cada dato para ocultarlo. Nada se guarda en un servidor: los datos viajan dentro del enlace del QR.</p>
 
     <div class="field sw-field"><label class="lbl" for="t-owner">Nombre del dueño o dueña</label>
@@ -143,7 +143,7 @@
     <div class="field sw-field"><label class="lbl" for="t-phone">Celular con WhatsApp <em>(opcional)</em></label>
       <input id="t-phone" type="tel" inputmode="tel" data-bind="tag.phone" maxlength="24" placeholder="+593 99 123 4567">
       <label class="switch"><input type="checkbox" data-bind="tag.show.phone"><span>Mostrar</span></label>
-      <p class="hint" id="phone-msg">Con código de país (+593 y sin el 0 inicial). Puede ser tu número u otro de emergencia. Sin celular, la página muestra solo el nombre y la nota, sin botón de WhatsApp.</p></div>
+      <p class="hint" data-phone-msg>Con código de país (+593 y sin el 0 inicial). Puede ser tu número u otro de emergencia. Sin celular, la página muestra solo el nombre y la nota, sin botón de WhatsApp.</p></div>
 
     <div class="field sw-field"><label class="lbl" for="t-addr">Dirección <em>(opcional)</em></label>
       <input id="t-addr" type="text" data-bind="tag.address" maxlength="80" placeholder="Calle, ciudad">
@@ -154,6 +154,7 @@
       <label class="switch"><input type="checkbox" data-bind="tag.show.note"><span>Mostrar</span></label></div>
 
     <label class="check"><input type="checkbox" data-bind="tag.nameOnFront"> Imprimir el nombre en el frente de la placa</label>
+    <label class="check"><input type="checkbox" data-bind="tag.phoneOnFront"> Imprimir mi número en el frente de la placa <em>(así pueden llamarte sin escanear)</em></label>
     <label class="check"><input type="checkbox" data-bind="tag.photoInQr"> Incluir una foto pequeña en el QR <em>(lo hace más denso; se quita si no entra)</em></label>
   </div>
 
@@ -200,7 +201,19 @@
   </div>
   <p class="caption" id="caption"></p>
   <p class="caption">¿Lo quieres en PDF? Toca «Imprimir» y elige «Guardar como PDF». Para que salga al tamaño justo, usa escala 100 %.</p>
-  <p class="caption" data-only="tag"><a href="placa-qr.html">📌 Cómo armar la placa y ponerla en el collar</a></p>
+  <p class="caption" data-only="tag"><a href="placa-qr.html">📌 ¿No sabes cómo? Mira los pasos con dibujos</a></p>
+  <div class="phone-box" data-only="tag">
+    <label class="lbl" for="t-phone2">1. Escribe aquí tu WhatsApp</label>
+    <input id="t-phone2" type="tel" inputmode="tel" data-bind="tag.phone" maxlength="24" placeholder="+593 99 123 4567">
+    <p class="hint" data-phone-msg></p>
+    <span class="lbl">2. Elige una placa</span>
+    <div class="ops">
+      <label class="op"><input type="radio" name="placa-op" value="1"><span><b>OPCIÓN 1</b><strong>Con tu número escrito</strong>Leen el número y te llaman. También tiene el QR.</span></label>
+      <label class="op"><input type="radio" name="placa-op" value="2"><span><b>OPCIÓN 2</b><strong>Solo con el QR</strong>Tu número no se ve. Aparece al apuntar al QR con un celular.</span></label>
+    </div>
+    <span class="lbl" style="margin-top:12px">3. Mira abajo cómo queda e imprímela</span>
+    <button type="button" id="btn-print-tag" class="btn primary small">Imprimir mi placa</button>
+  </div>
   <div id="warn"></div>
   <div id="docs"></div>
 </section>
