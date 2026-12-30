@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="es-EC">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Cómo armar la placa QR · PawSafe</title>
+<style>
+  :root { --c:#e75a97; --cd:#a82f66; --cl:#fde7f1; --ink:#1f2430; --mut:#5b6272; --line:#e3e6ee; }
+  * { box-sizing:border-box; }
+  html { -webkit-text-size-adjust:100%; }
+  body { margin:0; font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; color:var(--ink); background:#f4f5f9; }
+  .top { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:12px 16px; background:#fff; border-bottom:1px solid var(--line); font-weight:800; color:var(--cd); }
+  .top a { color:var(--cd); font-size:14px; }
+  main { max-width:760px; margin:0 auto; padding:18px 14px 40px; }
+  h1 { font-size:27px; line-height:1.2; margin:0 0 6px; }
+  h2 { font-size:19px; line-height:1.3; margin:0 0 6px; }
+  p { margin:0 0 8px; }
+  .lead { color:var(--mut); margin-bottom:16px; }
+  .box, .step { background:#fff; border:1px solid var(--line); border-radius:16px; padding:16px; margin-bottom:12px; }
+  .box ul { margin:0; padding-left:20px; }
+  .box li { margin-bottom:5px; }
+  .step { display:grid; grid-template-columns:132px 1fr; gap:16px; align-items:center; }
+  .step svg { width:100%; height:auto; display:block; background:var(--cl); border-radius:12px; }
+  .step p:last-child { margin-bottom:0; }
+  .n { color:var(--cd); }
+  .tip { background:var(--cl); border-color:#f6c6db; }
+  .btns { display:flex; flex-wrap:wrap; gap:10px; margin:16px 0; }
+  .btn { font:inherit; font-weight:700; border-radius:12px; border:1.5px solid #cfd4e0; padding:12px 18px; background:#fff; color:var(--ink); cursor:pointer; text-decoration:none; }
+  .btn.primary { background:var(--cd); border-color:var(--cd); color:#fff; }
+  .btn:focus-visible, a:focus-visible { outline:3px solid #8ab8ff; outline-offset:2px; }
+  @media (max-width:520px) { .step { grid-template-columns:1fr; gap:12px; } .step svg { max-width:190px; margin:0 auto; } }
+  @media print {
+    @page { margin:12mm; }
+    body { background:#fff; font-size:10.5pt; line-height:1.35; }
+    .top a, .btns { display:none; }
+    main { max-width:none; padding:8px 0 0; }
+    h1 { font-size:18pt; } h2 { font-size:12pt; }
+    .box, .step { break-inside:avoid; padding:8px 12px; margin-bottom:6px; }
+    .step { grid-template-columns:80px 1fr; gap:12px; }
+    * { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Piezas que se repiten en los dibujos -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="huella" fill="#a82f66"><ellipse cx="-7" cy="-1" rx="2.6" ry="3.6"/><ellipse cx="-2.5" cy="-6" rx="2.6" ry="3.6"/><ellipse cx="3" cy="-6" rx="2.6" ry="3.6"/><ellipse cx="7.5" cy="-1" rx="2.6" ry="3.6"/><path d="M0 1c-3.5 0-7 4-7 7 0 2.300 2.300 3.500 4.600 3 1.500-.4 3.300-.4 4.800 0 2.300.5 4.600-.7 4.600-3 0-3-3.500-7-7-7z"/></g>
+    <g id="qr" fill="#1f2430"><path fill-rule="evenodd" d="M-13-13h9v9h-9zM-11-11v5h5v-5zM4-13h9v9h-9zM6-11v5h5v-5zM-13 4h9v9h-9zM-11 6v5h5v-5z"/><path d="M-2-13h3v4h-3zM-2-6h3v3h-3zM-13-2h4v3h-4zM-6-2h3v3h-3zM0-1h4v4h-4zM7-2h6v3h-6zM-2 6h3v7h-3zM4 5h4v3h-4zM10 4h3v5h-3zM5 10h3v3h-3zM10 11h3v2h-3z"/></g>
+    <g id="frente"><circle r="25" fill="#fff" stroke="#e75a97" stroke-width="3"/><use href="#huella" transform="translate(0 -1) scale(1.4)"/></g>
+    <g id="dorso"><circle r="25" fill="#fff" stroke="#e75a97" stroke-width="3"/><use href="#qr"/></g>
+  </defs>
+</svg>
+
+<header class="top"><span>PawSafe Kit</span><a href="index.html?view=docs&amp;tab=tag">← Volver a mi placa</a></header>
+
+<main>
+  <h1>Cómo armar la placa QR</h1>
+  <p class="lead">De la pantalla al collar en 7 pasos. No hay que instalar ninguna aplicación.</p>
+
+  <section class="box">
+    <h2>Qué necesitas</h2>
+    <ul>
+      <li>Una impresora, o llevar el PDF a una papelería.</li>
+      <li>Tijeras y pegamento en barra.</li>
+      <li>Plástico para plastificar. También sirve cinta transparente ancha.</li>
+      <li>Una perforadora y una argolla de llavero.</li>
+    </ul>
+  </section>
+
+  <section class="step">
+    <svg viewBox="0 0 120 100" aria-hidden="true"><rect x="36" y="8" width="48" height="84" rx="8" fill="#fff" stroke="#1f2430" stroke-width="3"/><path d="M44 24h22M44 44h16M44 64h20" stroke="#a82f66" stroke-width="3" stroke-linecap="round"/><rect x="44" y="29" width="32" height="8" rx="2" fill="#fde7f1" stroke="#e75a97"/><rect x="44" y="49" width="32" height="8" rx="2" fill="#fde7f1" stroke="#e75a97"/><rect x="44" y="69" width="32" height="8" rx="2" fill="#fde7f1" stroke="#e75a97"/></svg>
+    <div><h2><span class="n">1.</span> Completa tus datos</h2>
+      <p>En tu kit, ve a «Placa con QR». Escribe tu nombre y tu celular con el código de tu país. Por ejemplo, +593 en Ecuador o +52 en México.</p>
+      <p>Quien escanee la placa verá lo que dejes en «Mostrar». Puedes ocultar tu dirección.</p></div>
+  </section>
+
+  <section class="step">
+    <svg viewBox="0 0 120 100" aria-hidden="true"><use href="#dorso" transform="translate(24 54) scale(.65)"/><use href="#dorso" transform="translate(61 54) scale(.8)"/><use href="#dorso" transform="translate(99 54) scale(.68)" opacity="0"/><rect x="87" y="41" width="30" height="24" rx="4" fill="#fff" stroke="#e75a97" stroke-width="2.500"/><use href="#qr" transform="translate(102 53) scale(.62)"/></svg>
+    <div><h2><span class="n">2.</span> Elige el tamaño</h2>
+      <p>Toca «Ver e imprimir», luego «Placa QR», y elige el tamaño. La redonda de 30 mm es un buen punto de partida.</p>
+      <p>Si aparece un aviso de que el QR tiene muchos datos, elige una más grande u oculta alguno.</p></div>
+  </section>
+
+  <section class="step">
+    <svg viewBox="0 0 120 100" aria-hidden="true"><rect x="38" y="10" width="44" height="26" fill="#fff" stroke="#1f2430" stroke-width="3"/><rect x="18" y="34" width="84" height="34" rx="6" fill="#1f2430"/><rect x="34" y="54" width="52" height="38" fill="#fff" stroke="#1f2430" stroke-width="3"/><g transform="translate(48 73) scale(.4)"><use href="#frente"/></g><g transform="translate(72 73) scale(.4)"><use href="#dorso"/></g></svg>
+    <div><h2><span class="n">3.</span> Imprime al 100 %</h2>
+      <p>Toca «Imprimir esta». Usa escala 100 % o «Tamaño real», no «Ajustar a la página». Si vas a una papelería, guárdala en PDF y pide que la impriman en tamaño real.</p>
+      <p>Mide una placa con una regla: la de 30 mm debe medir 3 cm de ancho.</p></div>
+  </section>
+
+  <section class="step">
+    <svg viewBox="0 0 120 100" aria-hidden="true"><use href="#dorso" transform="translate(34 52)"/><rect x="70" y="12" width="40" height="76" rx="8" fill="#fff" stroke="#1f2430" stroke-width="3"/><path d="M78 30v-6h6M102 30v-6h-6M78 48v6h6M102 48v6h-6" fill="none" stroke="#e75a97" stroke-width="3"/><path d="M81 69l6 6 12-12" fill="none" stroke="#1e7c52" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div><h2><span class="n">4.</span> Escanéala antes de cortar</h2>
+      <p>Apunta la cámara del celular al QR impreso y abre el enlace. Revisa que aparezcan bien el nombre y el número.</p>
+      <p>Si no lo lee, prueba con más luz o imprime una placa más grande.</p></div>
+  </section>
+
+  <section class="step">
+    <svg viewBox="0 0 120 100" aria-hidden="true"><use href="#frente" transform="translate(32 50)"/><use href="#dorso" transform="translate(88 50)"/><path d="M48 18c8-8 16-8 24 0M72 18l-1-8M72 18l-8-1" fill="none" stroke="#1f2430" stroke-width="3" stroke-linecap="round"/></svg>
+    <div><h2><span class="n">5.</span> Recorta y pega</h2>
+      <p>Recorta por la línea punteada las dos piezas: el frente con la huella y el dorso con el QR.</p>
+      <p>Pégalas espalda con espalda, con los dibujos hacia afuera. Deja secar bien.</p></div>
+  </section>
+
+  <section class="step">
+    <svg viewBox="0 0 120 100" aria-hidden="true"><path d="M60 5a14 14 0 0 1 14 12A36 36 0 1 1 46 17 14 14 0 0 1 60 5z" fill="#fff" fill-opacity=".75" stroke="#5b6272" stroke-width="2"/><circle cx="60" cy="16" r="4.500" fill="#fde7f1" stroke="#1f2430" stroke-width="2"/><use href="#dorso" transform="translate(60 53)"/></svg>
+    <div><h2><span class="n">6.</span> Plastifica y perfora</h2>
+      <p>Cúbrela con plástico por los dos lados. Al recortar, deja unos 3 mm de borde transparente y una pestaña arriba para el agujero.</p>
+      <p>Perfora solo la pestaña. Si cortas el papel, puede entrar agua; si perforas el QR, puede dejar de leerse.</p></div>
+  </section>
+
+  <section class="step">
+    <svg viewBox="0 0 120 100" aria-hidden="true"><path d="M4 16c30 18 82 18 112 0" fill="none" stroke="#a82f66" stroke-width="11"/><circle cx="60" cy="38" r="9" fill="none" stroke="#5b6272" stroke-width="3"/><use href="#dorso" transform="translate(60 70) scale(.95)"/></svg>
+    <div><h2><span class="n">7.</span> Ponla en el collar</h2>
+      <p>Pasa la argolla por el agujero y engánchala en la anilla del collar. Comprueba que quede bien cerrada.</p>
+      <p>Escanéala una vez más, ya puesta. Si el plástico brilla, inclina un poco el celular.</p></div>
+  </section>
+
+  <section class="box tip">
+    <h2>Ten en cuenta</h2>
+    <ul>
+      <li><b>No es un GPS.</b> Muestra tus datos a quien la escanea, pero no dice dónde está tu mascota.</li>
+      <li>Quien la escanee necesita internet para abrir la página.</li>
+      <li><b>¿Cambiaste de número?</b> Actualiza tu kit e imprime otra: la placa anterior conserva los datos viejos.</li>
+      <li>Revísala cada tanto. Si está rota, borrosa o le entró agua, cámbiala y no dejes piezas sueltas a su alcance.</li>
+    </ul>
+  </section>
+
+  <div class="btns">
+    <a class="btn primary" href="index.html?view=docs&amp;tab=tag">Ir a mi placa</a>
+    <button type="button" class="btn" onclick="window.print()">Imprimir instructivo</button>
+  </div>
+</main>
+</body>
+</html>
